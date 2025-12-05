@@ -1,16 +1,121 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<title>Soundbar</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    /* Buttons container */
+    #buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    /* Sound buttons */
+    .btn {
+        padding: 15px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        background: #4CAF50;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .btn:hover {
+        background: #45a049;
+    }
+
+    /* Stop button */
+    .stop {
+        padding: 15px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        background: #d9534f;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .stop:hover {
+        background: #c9302c;
+    }
+</style>
 </head>
 
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
+
+<h1>Soundbar</h1>
+
+<!-- REQUIRED: Section with id="buttons" -->
+<div id="buttons"></div>
+
+<script>
+    /*
+     * IMPORTANT:
+     * Add your actual sound filenames inside this array.
+     * These files must exist in a folder named "sounds".
+     */
+    const soundFiles = [
+        "sound1.mp3",
+        "sound2.mp3",
+        "sound3.mp3",
+        "beep.wav",
+        "drum.mp3"
+    ];
+
+    const container = document.getElementById("buttons");
+    const audioList = [];
+
+    // Create a button for each sound file
+    soundFiles.forEach(file => {
+        const btn = document.createElement("button");
+        btn.className = "btn"; // REQUIRED
+        btn.textContent = file.replace(/\.(mp3|wav|ogg)$/i, "");
+
+        const audio = new Audio(`sounds/${file}`);
+        audioList.push(audio);
+
+        btn.addEventListener("click", () => {
+            stopAllSounds();
+            audio.play();
+        });
+
+        container.appendChild(btn);
+    });
+
+    // Create STOP button
+    const stopBtn = document.createElement("button");
+    stopBtn.className = "stop"; // REQUIRED
+    stopBtn.textContent = "STOP";
+
+    stopBtn.addEventListener("click", stopAllSounds);
+    container.appendChild(stopBtn);
+
+    // Function to stop all sound playback
+    function stopAllSounds() {
+        audioList.forEach(a => {
+            a.pause();
+            a.currentTime = 0;
+        });
+    }
 </script>
 
 </body>
-
 </html>
